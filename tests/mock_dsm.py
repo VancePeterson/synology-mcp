@@ -10,9 +10,9 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
-USERS = {"bot-utilities": "pw-util", "bot-other": "pw-other"}
-WRITE_ROOT = {"bot-utilities": "/bots/utilities", "bot-other": "/bots/other"}
-FS: dict[str, bytes | None] = {"/bots": None, "/bots/utilities": None, "/bots/other": None,
+USERS = {"bot-main": "pw-main", "bot-other": "pw-other"}
+WRITE_ROOT = {"bot-main": "/bots/main", "bot-other": "/bots/other"}
+FS: dict[str, bytes | None] = {"/bots": None, "/bots/main": None, "/bots/other": None,
                                "/bots/other/secret.txt": b"other bot's data"}
 SIDS: dict[str, str] = {}
 TASKS: dict[str, dict] = {}

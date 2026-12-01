@@ -9,4 +9,4 @@ services:
     volumes:
       - ./bots.yaml:/config/bots.yaml:ro    # bot -> DSM user + folder map (not in git)
     ports:
-      - "8765:8765"   # no auth beyond bot keys: Proxmox CT firewall allows only ContextForge (192.168.10.70)
+      - "8765:8765"   # no auth beyond bot keys: firewall this port to your MCP gateway only

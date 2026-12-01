@@ -17,7 +17,7 @@ class Bot:
     key_sha256: str
     dsm_user: str
     dsm_password: str
-    root: str  # absolute DSM path, e.g. /bots/utilities
+    root: str  # absolute DSM path, e.g. /bots/example
 
 
 @dataclass(frozen=True)

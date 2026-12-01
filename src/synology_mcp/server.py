@@ -1,7 +1,7 @@
 """synology-mcp MCP server.
 
 Each request must carry the calling bot's key in the X-Bot-Key header
-(forwarded by ContextForge as a passthrough header). The key selects the
+(forwarded by the MCP gateway as a passthrough header). The key selects the
 bot's DSM account and root folder; every path the bot uses is relative to
 that root, and DSM enforces the account's own permissions on top.
 """
@@ -47,7 +47,7 @@ def _build_server() -> FastMCP:
         json_response=True,
     )
     try:
-        # Host-header checks are off: access is limited by the CT firewall to ContextForge only.
+        # Host-header checks are off: the port is expected to be firewalled to the MCP gateway only.
         from mcp.server.transport_security import TransportSecuritySettings
 
         kwargs["transport_security"] = TransportSecuritySettings(enable_dns_rebinding_protection=False)
@@ -215,7 +215,7 @@ async def make_dir(ctx: Context, path: str) -> dict:
 
 @mcp.tool()
 async def move(ctx: Context, source: str, destination: str, overwrite: bool = False) -> dict:
-    """Move and/or rename a file or folder. destination is the full new path, e.g. '/archive/2026/bill.pdf'."""
+    """Move and/or rename a file or folder. destination is the full new path, e.g. '/archive/2026/report.pdf'."""
     bot = _bot(ctx)
     src, dst = _abs(bot, source), _abs(bot, destination)
     _not_root(bot, src, "move")
