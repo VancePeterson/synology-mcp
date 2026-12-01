@@ -1,0 +1,12 @@
+services:
+  synology-mcp:
+    build: .
+    container_name: synology-mcp
+    restart: unless-stopped
+    env_file: .env                          # DSM passwords for each bot (not in git)
+    environment:
+      SYNOLOGY_MCP_CONFIG: /config/bots.yaml
+    volumes:
+      - ./bots.yaml:/config/bots.yaml:ro    # bot -> DSM user + folder map (not in git)
+    ports:
+      - "8765:8765"   # no auth beyond bot keys: Proxmox CT firewall allows only ContextForge (192.168.10.70)

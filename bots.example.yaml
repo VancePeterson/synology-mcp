@@ -1,0 +1,16 @@
+# Copy to bots.yaml (git-ignored) and edit.
+# One block per bot. Each bot has its own DSM user, limited in DSM to its own folder.
+# Add a bot: create the DSM user + folder, run `docker compose run --rm synology-mcp synology-mcp-keygen`,
+# add a block here and the password to .env, then `docker compose restart`.
+
+nas:
+  url: https://192.168.10.101:5001   # Artemis; HTTPS so bot passwords aren't sent in plain text
+  verify_ssl: false                  # DSM uses a self-signed cert on the LAN
+  max_file_mb: 25                    # largest file a bot can read or write
+
+bots:
+  utilities:
+    key_sha256: "paste-the-hash-from-synology-mcp-keygen"
+    dsm_user: bot-utilities
+    dsm_password_env: BOT_UTILITIES_PASSWORD   # the value goes in .env
+    root: /bots/utilities                      # the bot's '/' ; it can't see above this

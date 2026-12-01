@@ -1,0 +1,22 @@
+[project]
+name = "synology-mcp"
+version = "0.1.0"
+description = "Multi-bot Synology File Station MCP server: one server, each bot confined to its own DSM account and folder"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.12,<2",
+    "httpx>=0.27",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+synology-mcp = "synology_mcp.server:main"
+synology-mcp-keygen = "synology_mcp.keygen:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/synology_mcp"]
